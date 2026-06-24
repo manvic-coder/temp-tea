@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c0908" />
+    <meta name="description" content="AURÉA — a luxury herbal infusion. A cinematic, scroll-driven ritual from leaf to golden cup." />
+    <meta property="og:title" content="AURÉA — Brewed in Gold" />
+    <meta property="og:description" content="Watch nature unfold into a cup of pure golden calm — a scroll-driven tea ritual." />
+    <title>AURÉA — Brewed in Gold</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg: #0c0908;
+            --ink: #f3ead6;
+            --muted: #b09a82;
+            --gold: #d9a955;
+            --gold2: #f0d294;
+            --herb: #9ab87a;
+            --line: rgba(243, 234, 214, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(120% 80% at 50% -10%, #1c130c 0%, #110b08 45%, #0c0908 100%);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: #0c0908;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0c0908;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2c2117;
+            border-radius: 99px;
+        }
+
+        #stage {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            background: #0c0908;
+        }
+
+        .brew-vid {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            will-change: opacity;
+            filter: contrast(1.05) saturate(1.12) brightness(1.02);
+        }
+
+        .brew-vid.ready {
+            opacity: 1;
+        }
+
+        .fx {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        .warm {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            mix-blend-mode: screen;
+            background: radial-gradient(120% 90% at 50% 60%, rgba(217, 169, 85, 0.2), transparent 60%);
+        }
+
+        .scrim {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(12, 9, 8, 0.74) 0%, rgba(12, 9, 8, 0.1) 20%, rgba(12, 9, 8, 0) 52%, rgba(12, 9, 8, 0.6) 82%, rgba(12, 9, 8, 0.92) 100%), linear-gradient(90deg, rgba(12, 9, 8, 0.36) 0%, rgba(12, 9, 8, 0.03) 30%, transparent 50%, rgba(12, 9, 8, 0.03) 70%, rgba(12, 9, 8, 0.36) 100%);
+        }
+
+        .shell {
+            width: 100%;
+            max-width: 1320px;
+            margin-inline: auto;
+            padding-inline: clamp(22px, 5vw, 88px);
+        }
+
+        main {
+            position: relative;
+            z-index: 3;
+        }
+
+        .scene {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .center {
+            justify-content: center;
+            text-align: center;
+        }
+
+        .center .col {
+            margin-inline: auto;
+        }
+
+        .right .col {
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .col {
+            max-width: 600px;
+            position: relative;
+        }
+
+        .col h1,
+        .col h2 {
+            overflow-wrap: break-word;
+        }
+
+        /* stylish feathered "ink" backdrop behind the copy — NOT a glass blur.
+         A soft dark glow sits only behind the text and melts into the video,
+         so text stays readable while the rest of the footage stays clear. */
+
+        .col::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            pointer-events: none;
+            inset: -15vh -30% -15vh -32%;
+            background: radial-gradient(125% 78% at 26% 50%, rgba(7, 5, 4, 0.92), rgba(7, 5, 4, 0.5) 44%, transparent 75%);
+        }
+
+        .right .col::before {
+            background: radial-gradient(125% 78% at 74% 50%, rgba(7, 5, 4, 0.92), rgba(7, 5, 4, 0.5) 44%, transparent 75%);
+        }
+
+        .center .col::before {
+            inset: -15vh -24%;
+            background: radial-gradient(86% 86% at 50% 50%, rgba(7, 5, 4, 0.86), rgba(7, 5, 4, 0.44) 50%, transparent 78%);
+        }
+
+        .kicker {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 0.36em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 2px 18px rgba(12, 9, 8, 0.9);
+        }
+
+        .kicker::before {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+
+        .center .kicker {
+            justify-content: center;
+        }
+
+        .center .kicker::after {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: linear-gradient(270deg, var(--gold), transparent);
+        }
+
+        .right .kicker {
+            flex-direction: row-reverse;
+        }
+
+        h1,
+        h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 400;
+            line-height: 0.98;
+            margin: 18px 0 0;
+            letter-spacing: -0.01em;
+            text-shadow: 0 4px 24px rgba(7, 5, 4, 0.9), 0 1px 2px rgba(7, 5, 4, 0.7);
+        }
+
+        .hero-h {
+            font-size: clamp(52px, 9vw, 132px);
+            line-height: 0.92;
+        }
+
+        .scene-h {
+            font-size: clamp(38px, 6vw, 84px);
+        }
+
+        .gold {
+            font-style: italic;
+            background: linear-gradient(100deg, var(--gold2), var(--gold) 70%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(28px);
+        }
+
+        .body {
+            margin-top: 20px;
+            font-size: clamp(15px, 1.35vw, 18px);
+            line-height: 1.7;
+            color: #f6efe2;
+            max-width: 46ch;
+            text-shadow: 0 2px 12px rgba(7, 5, 4, 0.95), 0 1px 3px rgba(7, 5, 4, 0.85);
+        }
+
+        .center .body {
+            margin-inline: auto;
+        }
+
+        .right .body {
+            margin-left: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding: 15px 32px;
+            border-radius: 999px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #0c0908;
+            background: linear-gradient(110deg, var(--gold2), var(--gold));
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 14px 44px -12px rgba(217, 169, 85, 0.7);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 56px -12px rgba(217, 169, 85, 0.9);
+        }
+
+        .btn.ghost {
+            color: var(--ink);
+            background: rgba(243, 234, 214, 0.05);
+            border: 1px solid var(--line);
+            box-shadow: none;
+        }
+
+        .btn.ghost:hover {
+            border-color: var(--gold);
+            color: var(--gold2);
+        }
+
+        nav {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 50;
+            transition: background 0.5s, backdrop-filter 0.5s, border-color 0.5s;
+            border-bottom: 1px solid transparent;
+        }
+
+        nav.solid {
+            background: rgba(12, 9, 8, 0.5);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-block: 20px;
+        }
+
+        .brand {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            letter-spacing: 0.32em;
+            font-size: 20px;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 32px;
+        }
+
+        .navlinks a {
+            font-size: 13px;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .navlinks a:hover {
+            color: var(--ink);
+        }
+
+        .nav-cta {
+            font-size: 12px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink);
+            text-decoration: none;
+            border: 1px solid var(--line);
+            padding: 10px 18px;
+            border-radius: 999px;
+            transition: border-color 0.3s, color 0.3s;
+        }
+
+        .nav-cta:hover {
+            border-color: var(--gold);
+            color: var(--gold2);
+        }
+
+        @media (max-width: 880px) {
+            .navlinks {
+                display: none;
+            }
+        }
+
+        .progress {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 2px;
+            width: 100%;
+            transform-origin: left;
+            background: linear-gradient(90deg, var(--herb), var(--gold) 60%, var(--gold2));
+            z-index: 60;
+            transform: scaleX(0);
+        }
+
+        .hud {
+            position: fixed;
+            right: clamp(16px, 4vw, 48px);
+            bottom: 26px;
+            z-index: 40;
+            text-align: right;
+            pointer-events: none;
+        }
+
+        .hud .l {
+            font-size: 10px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .hud .n {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 22px;
+            color: var(--gold2);
+            margin-top: 2px;
+        }
+
+        #pre {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: #0c0908;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            transition: opacity 0.9s ease, visibility 0.9s;
+        }
+
+        #pre.done {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        #pre .b {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            font-size: 26px;
+            letter-spacing: 0.34em;
+        }
+
+        #pre .track {
+            width: min(300px, 62vw);
+            height: 2px;
+            background: rgba(243, 234, 214, 0.14);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        #pre .fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--herb), var(--gold), var(--gold2));
+            transition: width 0.4s ease;
+        }
+
+        #pre .pct {
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="pre">
+        <div class="b">AURÉA</div>
+        <div class="track">
+            <div class="fill" id="pre-fill"></div>
+        </div>
+        <div class="pct" id="pre-pct">WARMING THE WATER · 0%</div>
+    </div>
+
+    <div id="stage">
+        <video class="brew-vid" id="brew" src="brew.mp4" muted playsinline preload="auto" crossorigin="anonymous" aria-label="Tea brewing"></video>
+        <canvas class="fx" id="fx"></canvas>
+    </div>
+    <div class="warm" id="warm"></div>
+    <div class="scrim"></div>
+
+    <div class="progress" id="progress"></div>
+    <div class="hud">
+        <div class="l" id="hud-label">THE RITUAL</div>
+        <div class="n">AURÉA</div>
+    </div>
+
+    <nav id="nav">
+        <div class="shell navbar">
+            <a href="#top" class="brand">AURÉA</a>
+            <div class="navlinks">
+                <a href="#s2">Ingredients</a>
+                <a href="#s4">The Brew</a>
+                <a href="#s6">The Pour</a>
+                <a href="#s7">Order</a>
+            </div>
+            <a href="#s7" class="nav-cta">Order now</a>
+        </div>
+    </nav>
+
+    <main id="top"></main>
+
+    <script>
+        const SCENES = [{
+                kicker: 'AURÉA — Herbal Infusion',
+                h: ['Brewed', 'in @gold.'],
+                hero: true,
+                align: 'center',
+                body: 'A single leaf. A quiet ritual. Watch nature unfold into a cup of pure, golden calm.',
+                cta: true,
+                label: 'THE RITUAL'
+            },
+            {
+                kicker: '01 — The Bloom',
+                h: ['Nature,', 'unwrapped.'],
+                body: 'Chamomile, cinnamon, ginger, mint and cardamom — released in slow motion, suspended in light.',
+                align: 'right',
+                label: 'FLORAL'
+            },
+            {
+                kicker: '02 — The Descent',
+                h: ['Into the', '@glass.'],
+                body: 'Each ingredient drifts down through crystal-clear water, waiting quietly to awaken.',
+                label: 'STEEP'
+            },
+            {
+                kicker: '03 — The Awakening',
+                h: ['The water', 'stirs.'],
+                body: 'Heat rises. Tiny bubbles bloom. The herbs swirl and begin to give their soul to the water.',
+                align: 'right',
+                label: 'INFUSE · 80°'
+            },
+            {
+                kicker: '04 — Golden Amber',
+                h: ['A colour', 'of @gold.'],
+                body: 'Clarity turns to warmth. Light pours through liquid amber, alive with colour and movement.',
+                label: 'AMBER'
+            },
+            {
+                kicker: '05 — The Pour',
+                h: ['Poured,', 'slowly.'],
+                body: 'A ribbon of gold falls into the glass — elegant, unhurried, and absolutely perfect.',
+                align: 'right',
+                label: 'POUR'
+            },
+            {
+                kicker: '06 — The Ritual',
+                h: ['Your moment', 'of @calm.'],
+                body: 'Freshly brewed, wrapped in steam and warm light. This is AURÉA — the art of slowing down.',
+                align: 'center',
+                cta2: true,
+                label: 'SERVE'
+            },
+        ];
+
+        const main = document.getElementById('top');
+        const splitWords = (lines) =>
+            lines.map((l) => {
+                const parts = l.split(' ').map((w) => {
+                    const g = w.charAt(0) === '@';
+                    const txt = g ? w.slice(1) : w;
+                    return `<span class="word${g ? ' gold' : ''}">${txt}</span>`;
+                }).join(' ');
+                return `<span class="line" style="display:block">${parts}</span>`;
+            }).join('');
+
+        SCENES.forEach((s, i) => {
+            const sec = document.createElement('section');
+            sec.className = 'scene' + (s.align === 'right' ? ' right' : '') + (s.align === 'center' ? ' center' : '');
+            sec.id = 's' + (i + 1);
+            const hClass = s.hero ? 'hero-h' : 'scene-h';
+            sec.innerHTML = `
+          <div class="shell"><div class="col">
+            <span class="kicker">${s.kicker}</span>
+            <h1 class="${hClass}" data-h>${splitWords(s.h)}</h1>
+            <p class="body" data-r>${s.body}</p>
+            ${s.cta ? '<a href="#s2" class="btn" data-r>Discover the ritual ↓</a>' : ''}
+            ${s.cta2 ? '<div data-r><a href="#" class="btn">Order the collection ↗</a> <a href="#top" class="btn ghost">Watch again</a></div>' : ''}
+            ${s.hero ? '<div class="body" data-r style="margin-top:32px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)">Scroll to brew ↓</div>' : ''}
+          </div></div>`;
+            main.appendChild(sec);
+        });
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+    <script>
+        const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+        const range = (p, a, b) => clamp((p - a) / (b - a));
+
+        const VID = document.getElementById('brew');
+        const pre = document.getElementById('pre');
+        const preFill = document.getElementById('pre-fill');
+        const prePct = document.getElementById('pre-pct');
+        let started = false;
+
+        function setPct(p) {
+            p = Math.max(0, Math.min(100, Math.round(p)));
+            preFill.style.width = p + '%';
+            prePct.textContent = (p < 100 ? 'WARMING THE WATER · ' : 'READY · ') + p + '%';
+        }
+
+        function go() {
+            if (started) return;
+            started = true;
+            setPct(100);
+            VID.classList.add('ready');
+            setTimeout(init, 260);
+        }
+        const pollBuf = setInterval(() => {
+            let p = 0;
+            try {
+                if (VID.duration && VID.buffered.length) p = (VID.buffered.end(VID.buffered.length - 1) / VID.duration) * 100;
+            } catch (e) {}
+            setPct(Math.max(p, VID.readyState >= 3 ? 100 : p * 0.95));
+            if (VID.readyState >= 4) {
+                clearInterval(pollBuf);
+                go();
+            }
+        }, 120);
+        VID.addEventListener('canplaythrough', () => {
+            clearInterval(pollBuf);
+            go();
+        }, {
+            once: true
+        });
+        setTimeout(() => {
+            clearInterval(pollBuf);
+            go();
+        }, 8000);
+        VID.load();
+
+        /* warm steam + spice motes */
+        const fx = document.getElementById('fx');
+        const fxc = fx.getContext('2d');
+        let brewP = 0;
+        let motes = [];
+        // pre-render soft glow sprites once → cheap drawImage per particle (no
+        // per-frame radial gradients = far less CPU, no scroll hang).
+        function makeSprite(rgb) {
+            const s = document.createElement('canvas');
+            s.width = s.height = 64;
+            const c = s.getContext('2d');
+            const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+            g.addColorStop(0, 'rgba(' + rgb + ',1)');
+            g.addColorStop(1, 'rgba(' + rgb + ',0)');
+            c.fillStyle = g;
+            c.fillRect(0, 0, 64, 64);
+            return s;
+        }
+        const sprCream = makeSprite('243,226,190');
+        const sprGold = makeSprite('217,169,85');
+
+        function mk(seed) {
+            return {
+                x: Math.random() * fx.width,
+                y: seed ? Math.random() * fx.height : fx.height * (0.9 + Math.random() * 0.2),
+                r: Math.random() * 2.4 + 0.6,
+                vy: -(0.12 + Math.random() * 0.5),
+                vx: (Math.random() - 0.5) * 0.25,
+                a: 0.05 + Math.random() * 0.12,
+                s: Math.random() * 6.28,
+                gold: Math.random() < 0.22
+            };
+        }
+
+        function sizeFx() {
+            fx.width = innerWidth;
+            fx.height = innerHeight;
+            motes = Array.from({
+                length: 80
+            }, () => mk(true));
+        }
+        sizeFx();
+
+        let prog = 0;
+        const ease = {
+            p: 0
+        };
+        const navEl = document.getElementById('nav');
+        const bar = document.getElementById('progress');
+        const hudLabel = document.getElementById('hud-label');
+        const warm = document.getElementById('warm');
+
+        function init() {
+            pre.classList.add('done');
+            const g = window.gsap;
+            g.registerPlugin(window.ScrollTrigger);
+            try {
+                const L = window.Lenis;
+                if (typeof L === 'function') {
+                    const lenis = new L({
+                        duration: 1.25,
+                        smoothWheel: true
+                    });
+                    lenis.on('scroll', window.ScrollTrigger.update);
+                    g.ticker.add((t) => lenis.raf(t * 1000));
+                    g.ticker.lagSmoothing(0);
+                }
+            } catch (e) {}
+            window.ScrollTrigger.create({
+                trigger: document.body,
+                start: 'top top',
+                end: 'bottom bottom',
+                onUpdate: (s) => (prog = s.progress)
+            });
+            document.querySelectorAll('section.scene').forEach((sec) => {
+                const words = sec.querySelectorAll('[data-h] .word');
+                const rest = sec.querySelectorAll('[data-r]');
+                const col = sec.querySelector('.col');
+                g.set([...words, ...rest], {
+                    opacity: 0,
+                    y: 28
+                });
+                window.ScrollTrigger.create({
+                    trigger: sec,
+                    start: 'top 76%',
+                    once: true,
+                    onEnter: () => {
+                        g.to(words, {
+                            opacity: 1,
+                            y: 0,
+                            duration: 1.0,
+                            stagger: 0.05,
+                            ease: 'power3.out'
+                        });
+                        g.to(rest, {
+                            opacity: 1,
+                            y: 0,
+                            duration: 1.0,
+                            stagger: 0.09,
+                            delay: 0.2,
+                            ease: 'power3.out'
+                        });
+                    }
+                });
+                window.ScrollTrigger.create({
+                    trigger: sec,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true,
+                    onUpdate: (s) => {
+                        const d = Math.abs(s.progress - 0.5) * 2;
+                        col.style.opacity = clamp(1.28 - d * 2.55).toFixed(3);
+                    }
+                });
+            });
+            requestAnimationFrame(render);
+            requestAnimationFrame(fxLoop);
+            addEventListener('resize', () => {
+                sizeFx();
+                window.ScrollTrigger.refresh();
+            });
+        }
+
+        let lastSeek = -1;
+
+        function render() {
+            ease.p += (prog - ease.p) * 0.1;
+            const p = ease.p;
+            brewP = p;
+            // only issue a new seek when the previous one finished → no pile-up/hang
+            if (VID.duration && !VID.seeking) {
+                const target = clamp(p) * VID.duration * 0.999;
+                if (Math.abs(lastSeek - target) > 0.033) {
+                    lastSeek = target;
+                    try {
+                        VID.currentTime = target;
+                    } catch (e) {}
+                }
+            }
+            // warm golden bloom intensifies as the tea turns amber → pour
+            warm.style.opacity = (range(p, 0.45, 0.7) * 0.85).toFixed(3);
+            bar.style.transform = `scaleX(${p})`;
+            navEl.classList.toggle('solid', scrollY > 40);
+            const si = Math.min(SCENES.length - 1, Math.round(p * (SCENES.length - 1)));
+            hudLabel.textContent = SCENES[si].label;
+            requestAnimationFrame(render);
+        }
+
+        function fxLoop(t) {
+            fxc.clearRect(0, 0, fx.width, fx.height);
+            // steam denser during brew → pour
+            const dens = 0.4 + range(brewP, 0.3, 0.75) * 0.6;
+            for (const m of motes) {
+                m.y += m.vy;
+                m.x += m.vx + Math.sin(t * 0.0004 + m.s) * 0.25;
+                if (m.y + m.r < -6) {
+                    Object.assign(m, mk(false));
+                }
+                const vFade = clamp((m.y / fx.height - 0.05) / 0.3) * clamp((1.05 - m.y / fx.height) / 0.3);
+                const a = m.a * dens * vFade;
+                if (a <= 0.003) continue;
+                const r = m.r * 4;
+                fxc.globalAlpha = a;
+                fxc.drawImage(m.gold ? sprGold : sprCream, m.x - r, m.y - r, r * 2, r * 2);
+            }
+            fxc.globalAlpha = 1;
+            requestAnimationFrame(fxLoop);
+        }
+    </script>
+</body>
+
+</html>
